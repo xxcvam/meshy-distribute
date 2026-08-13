@@ -7,6 +7,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DistributionContract(unittest.TestCase):
+    def test_mit_license_is_shipped_with_repo_and_skill(self):
+        for relative in ("LICENSE", "skills/meshy-distribute/LICENSE"):
+            text = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("MIT License\n"), relative)
+            self.assertIn("Copyright (c) 2026 xxcvam", text)
+            self.assertIn("Permission is hereby granted, free of charge", text)
+            self.assertIn('THE SOFTWARE IS PROVIDED "AS IS"', text)
+
     def test_required_portable_files_exist(self):
         for relative in (
             "README.md",

@@ -72,7 +72,7 @@ cd web && npm ci && npm run build
 - Keep `.env`, credentials, uploads, generated outputs, caches, and build artifacts out of version control.
 - Review model-generated claims, product names, rights, disclosures, and platform rules before posting.
 - Do not publish the parent workspace, test media, old examples, local settings, reports, or operation history.
-- Select and add an explicit open-source license before inviting third-party redistribution. No license is chosen on the author's behalf in this package.
+- Preserve the included MIT license and copyright notice when redistributing substantial portions.
 
 ## Repository layout
 
@@ -81,3 +81,7 @@ skills/meshy-distribute/  Portable Agent Skill
 web/                      Optional React/Vite interface
 server/                   Optional FastAPI model adapter
 ```
+
+## License
+
+MIT © 2026 xxcvam. See [LICENSE](LICENSE).
