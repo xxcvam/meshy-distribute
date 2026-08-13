@@ -9,18 +9,29 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 With the open-source Skills CLI:
 
 ```bash
-npx skills add OWNER/REPOSITORY --skill meshy-distribute -a claude-code -a codex
+npx -y skills add xxcvam/meshy-distribute --skill meshy-distribute -g -a claude-code -a codex --copy -y
 ```
 
-Or copy `skills/meshy-distribute` into the skills directory used by your Agent. The skill has no bundled credentials and does not require the Web app.
+This installs a global copy for both Claude Code and Codex. Omit either `-a` option if you only use one Agent. You can also copy `skills/meshy-distribute` into the skills directory used by your Agent. The skill has no bundled credentials and does not require the Web app.
 
-Before publishing with GitHub CLI, validate the repository:
+To inspect the repository before installing:
 
 ```bash
-gh skill publish --dry-run
+npx -y skills add xxcvam/meshy-distribute --list
 ```
 
-Publish this directory as a **new repository**. Do not copy the parent project's `.git` directory or reuse its history; that is how deleted credentials and private working files can accidentally remain recoverable.
+## Claude Desktop / Claude.ai
+
+Claude Desktop does not install a local CLI skill merely because a terminal command is pasted into chat. Download the skill-only ZIP from the [latest GitHub release](https://github.com/xxcvam/meshy-distribute/releases/latest), then:
+
+1. Enable **Code execution and file creation** in **Settings → Capabilities**.
+2. Open **Customize → Skills**.
+3. Select **+ → Create skill → Upload a skill**.
+4. Upload `meshy-distribute-skill.zip` and enable it.
+
+After installation, ask Claude to use the Meshy Distribute skill or describe a matching social-distribution task naturally.
+
+Maintainers can also validate the repository layout with `gh skill publish --dry-run` before creating a release.
 
 ## Optional Web app
 

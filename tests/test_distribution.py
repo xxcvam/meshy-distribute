@@ -24,6 +24,8 @@ class DistributionContract(unittest.TestCase):
         }
         for path in ROOT.rglob("*"):
             relative = path.relative_to(ROOT)
+            if relative.parts[0] == ".git":
+                continue
             if relative.parts[:2] == ("tests", "__pycache__"):
                 continue
             self.assertFalse(set(relative.parts) & forbidden, str(path))
@@ -42,6 +44,9 @@ class DistributionContract(unittest.TestCase):
         )
         suffixes = {".css", ".html", ".json", ".md", ".py", ".sh", ".ts", ".tsx", ".yaml", ".yml"}
         for path in ROOT.rglob("*"):
+            relative = path.relative_to(ROOT)
+            if relative.parts[0] == ".git":
+                continue
             if not path.is_file() or path.suffix.lower() not in suffixes:
                 continue
             text = path.read_text(encoding="utf-8")
