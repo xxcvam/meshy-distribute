@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meshy Social Distributor"
+  short_description: "Create source-grounded Meshy social content"
+  default_prompt: "Use $meshy-distribute to turn this source into platform-native, source-grounded social deliverables."

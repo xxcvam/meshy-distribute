@@ -1,0 +1,48 @@
+{
+  "covers": [
+    {
+      "platform": "x",
+      "mode": "auto",
+      "output_size": [1080, 1080],
+      "source_frame": "replace-with-image.jpg",
+      "focal_point": [0.5, 0.5],
+      "headline": "RESULT FIRST",
+      "highlight": "RESULT",
+      "subline": "Short supporting line",
+      "tagbar": "Meshy"
+    },
+    {
+      "platform": "instagram",
+      "mode": "auto",
+      "output_size": [1080, 1920],
+      "source_frame": "replace-with-image.jpg",
+      "focal_point": [0.5, 0.5],
+      "headline": "RESULT FIRST",
+      "highlight": "RESULT",
+      "subline": "Short supporting line",
+      "tagbar": "Meshy"
+    },
+    {
+      "platform": "youtube",
+      "mode": "text_cover",
+      "output_size": [1280, 720],
+      "source_frame": "replace-with-image.jpg",
+      "focal_point": [0.5, 0.5],
+      "headline": "RESULT FIRST",
+      "highlight": "RESULT",
+      "subline": "Short supporting line",
+      "tagbar": "Meshy"
+    },
+    {
+      "platform": "xiaohongshu",
+      "mode": "text_cover",
+      "output_size": [1080, 1440],
+      "source_frame": "replace-with-image.jpg",
+      "focal_point": [0.5, 0.5],
+      "headline": "先写结果",
+      "highlight": "结果",
+      "subline": "简短副标题",
+      "tagbar": "Meshy"
+    }
+  ]
+}

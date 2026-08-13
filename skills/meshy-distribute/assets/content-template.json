@@ -1,0 +1,47 @@
+{
+  "slug": "replace-with-source-slug",
+  "page": {
+    "title": "Replace with delivery title",
+    "source": "Replace with source URL, filename, or brief"
+  },
+  "brief": {
+    "core_message": "Replace with one source-grounded message",
+    "audience": ["replace with audience"],
+    "claims": [
+      {
+        "text": "Replace with a source-grounded claim",
+        "status": "source-backed",
+        "source": "Replace with URL, filename, timestamp, or user brief"
+      }
+    ],
+    "risks": [],
+    "verification_note": ""
+  },
+  "x": {
+    "body": "Replace with a standard X post of at most 280 characters.",
+    "hashtags": ["#3D"],
+    "alt_text": "Replace with a factual description of the selected visual.",
+    "link_reply": ""
+  },
+  "instagram": {
+    "format": "reel",
+    "caption": "Replace with an Instagram-native caption.",
+    "hashtags": ["#3dmodeling"],
+    "alt_text": "Replace with accessible alt text."
+  },
+  "youtube": {
+    "format": "shorts",
+    "title": "Replace with a YouTube title",
+    "description": "Replace with a source-grounded description.",
+    "tags": ["replace with search phrase"],
+    "thumbnail_text": "REPLACE TEXT",
+    "alt_text": "Replace with a thumbnail description."
+  },
+  "xiaohongshu": {
+    "title": "替换为小红书标题",
+    "body": "替换为来源明确的小红书正文。",
+    "hashtags": ["#AI建模"],
+    "cover_text": "替换封面文字",
+    "alt_text": "替换为图片的客观描述。"
+  }
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<!--
+  thumbnail.html — YouTube 16:9 横版文字缩略图模板（HtmlCoverRenderer 用 string.Template 填充）
+  占位：$img · $headline_html(含<br>/<span class=hl>) · $subline · $tagbar  ← 与 text_cover.html 占位一致
+  分栏布局：左侧深色文字栏（大字粗体高对比）+ 右侧竖帧原生（object-fit cover 下采样、不放大变糊）。
+  竖版视频源裁 16:9 全幅会放大变糊 → 放右栏只下采样，主体清晰、左右羽化无硬边。
+  尺寸自适应：字号 vh、安全区 %，由 Playwright viewport(默认 1280×720) 决定最终比例。
+  品牌色集中在 :root（来自 brand/meshy_visual_system.md）；避开右下时间戳角。
+-->
+<style>
+  :root{
+    --ink:#0a0a0a;       /* 品牌深黑 */
+    --brand:#c8ff00;     /* 品牌荧光绿 */
+    --fg:#fff;           /* 主文字 */
+    --fg-soft:#eef2f6;   /* 副文字 */
+  }
+  * { margin:0; box-sizing:border-box; }
+  html, body { width:100vw; height:100vh; overflow:hidden; }
+  .cover {
+    position:relative; width:100vw; height:100vh; background:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Arial Black",sans-serif;
+  }
+  /* 右侧竖帧：占右 44%，cover 填充（竖版源在此为下采样→清晰，不放大） */
+  .photo { position:absolute; inset:0 0 0 56%;
+    background:url('$img') center/cover no-repeat; background-color:var(--ink); }
+  /* 左缘羽化：右图融入左侧深色文字栏，无硬切边 */
+  .photo::before { content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg, var(--ink) 0%, rgba(10,10,12,.62) 16%, transparent 44%); }
+  /* 底部轻罩：压住右下时间戳角 */
+  .photo::after { content:""; position:absolute; inset:auto 0 0 0; height:26%;
+    background:linear-gradient(0deg, rgba(8,10,14,.55), transparent); }
+  /* 左侧文字栏：右界 44%，文字竖向居中，绝不贴边 */
+  .safe { position:absolute; inset:0 44% 0 0; padding:8% 0 8% 7%; z-index:2;
+    display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+  .title { font-size:13vh; font-weight:900; color:var(--fg); line-height:1.04;
+    letter-spacing:.5px; text-shadow:0 4px 22px rgba(0,0,0,.6); }
+  .title .hl { color:var(--brand); }            /* 品牌荧光绿强调 */
+  .sub { margin-top:2.4vh; font-size:5vh; font-weight:800; color:var(--fg-soft);
+    text-shadow:0 2px 12px rgba(0,0,0,.7); }
+  .tagbar { margin-top:3.4vh; align-self:flex-start; background:var(--brand); color:var(--ink);
+    font-weight:900; font-size:4vh; padding:1.1vh 2.4vh; border-radius:12px; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="photo"></div>
+    <div class="safe">
+      <div class="title">$headline_html</div>
+      <div class="sub">$subline</div>
+      <div class="tagbar">$tagbar</div>
+    </div>
+  </div>
+</body>
+</html>
